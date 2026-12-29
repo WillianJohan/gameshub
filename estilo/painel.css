@@ -4,13 +4,16 @@
   --q: min(66vw, 42dvh); --lado: max(22px, env(safe-area-inset-left));
   position: fixed; inset: 0; overflow: clip; display: grid; grid-template: auto auto auto 1fr / 1fr;
   padding: max(14px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) var(--lado);
-  background:
-    linear-gradient(#0000 72%, #0007),
-    radial-gradient(ellipse 90% 60% at 60% 78%, color-mix(in oklab, var(--cor), white 34%), #0000 75%),
-    linear-gradient(color-mix(in oklab, var(--cor), black 52%), var(--cor) 75%, color-mix(in oklab, var(--cor), black 35%));
 }
-.ondas { position: absolute; inset: 0; width: 100%; height: 100%; fill: #fff; opacity: .055; pointer-events: none; }
-#painel > :not(.ondas) { position: relative; }
+/* enquanto se joga, o painel não gasta nada atrás */
+#painel[inert] { display: none; }
+#fundos, .fundo, .fundo > *, #efeito { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fundo { overflow: hidden; container-type: size; }
+.fundo > .folha { inset: auto; left: calc(50% - var(--l) / 2); top: calc(50% - var(--l) * 9 / 32); --l: max(100cqw, 177.78cqh); width: var(--l); height: calc(var(--l) * 9 / 16); overflow: visible; will-change: transform; }
+/* recortar o cenário e mexer nele ao mesmo tempo trava o celular: na troca ele fica parado */
+.trocando .fundo * { animation-play-state: paused !important; }
+#efeito { z-index: 9; pointer-events: none; }
+#painel > :not(#fundos, #efeito) { position: relative; }
 
 header { display: flex; align-items: center; gap: 10px; z-index: 2; }
 h1 { flex: 1; font-size: 25px; font-weight: 300; white-space: nowrap; }
@@ -31,22 +34,22 @@ h1 { flex: 1; font-size: 25px; font-weight: 300; white-space: nowrap; }
   filter: brightness(calc(1 - var(--d) * .13)); -webkit-box-reflect: below 6px linear-gradient(#0000 82%, #fff4);
 }
 .quadro.passou { transform: translate3d(calc(var(--q) * -1.25), 0, 60px); opacity: 0; pointer-events: none; }
-.quadro.escolhido { box-shadow: 0 0 0 4px var(--lima), 0 14px 34px #0008; }
+.quadro.escolhido { box-shadow: 0 0 0 5px var(--destaque), 0 14px 34px #0008; }
 .quadro.escolhido:focus-visible { outline-offset: 6px; }
 .quadro span { position: absolute; inset: auto 0 0; padding: 26px 12px 8px; text-align: left; font-size: calc(var(--q) * .075 + 3px); font-weight: 600; line-height: 1; background: linear-gradient(#0000, #000c); border-radius: 0 0 5px 5px; }
 
 .quadro.escolhido span { opacity: 0; } /* o nome dele já está na ficha, em letra grande */
 
 #ficha { margin-top: 1dvh; max-width: 480px; z-index: 1; }
-#ficha h2 { font-size: clamp(32px, 6.5dvh, 56px); font-weight: 300; line-height: 1; }
+#ficha h2 { font-family: var(--titulo, inherit); font-size: clamp(32px, 6.5dvh, 56px); font-weight: 300; line-height: 1; }
 #ficha-frase { margin-top: 8px; font-size: 19px; text-wrap: balance; }
 #ficha-gente { margin-top: 2px; font-weight: 600; font-size: 16px; }
-#jogar { margin-top: 14px; min-width: 150px; height: 50px; padding: 0 28px; border-radius: 6px; font-size: 21px; font-weight: 800; color: var(--tinta); background: var(--lima); }
-#jogar:hover { background: #dcff8a; }
+#jogar { margin-top: 14px; min-width: 150px; height: 50px; padding: 0 28px; border-radius: 6px; font-size: 21px; font-family: var(--titulo, inherit); font-weight: 800; color: var(--tinta); background: var(--destaque); }
+#jogar:hover { filter: brightness(1.1); }
 #jogar:focus-visible { outline-color: #fff; }
 #jogar:active { transform: scale(.97); }
 
-#avatar { align-self: end; justify-self: end; height: 100%; max-height: 330px; min-height: 0; aspect-ratio: 244/252; }
+#avatar { align-self: end; justify-self: end; height: calc(100% - 26px); margin-bottom: 26px; /* o chão de cada tema passa um pouco do pé */ max-height: 330px; min-height: 0; aspect-ratio: 244/252; }
 #avatar::before { content: ''; position: absolute; left: 14%; right: 14%; bottom: 1%; height: 11%; border-radius: 50%; background: radial-gradient(#0008, #0000 70%); }
 #avatar svg { position: relative; display: block; height: 100%; margin: auto; overflow: visible; }
 
@@ -55,14 +58,14 @@ h1 { flex: 1; font-size: 25px; font-weight: 300; white-space: nowrap; }
   header { grid-area: 1 / 1 / 2 / 3; }
   #vitrine { grid-area: 2 / 1 / 3 / 3; margin-top: 2dvh; }
   #ficha { grid-area: 3 / 1; }
-  #avatar { grid-area: 2 / 2 / 4 / 3; height: 64dvh; max-height: 620px; z-index: 5; }
+  #avatar { grid-area: 2 / 2 / 4 / 3; height: 62dvh; max-height: 620px; z-index: 5; }
 }
 /* celular deitado: pouca altura, tudo mais baixo */
 @media (orientation: landscape) and (max-height: 480px) {
   #painel { --q: min(36vw, 54dvh); }
   #vitrine { margin-top: 0; height: calc(var(--q) * .75 + 26px); }
   #ficha { display: grid; grid-template-columns: auto 1fr; gap: 2px 20px; align-content: start; align-items: center; max-width: 62vw; margin-top: 0; }
-  #ficha h2 { font-size: 28px; grid-column: 2; }
+  #ficha h2 { font-family: var(--titulo, inherit); font-size: 28px; grid-column: 2; }
   #ficha-frase { font-size: 16px; margin: 0; grid-column: 2; }
   #ficha-gente { display: none; }
   #jogar { margin: 0; grid-area: 1 / 1 / 3 / 2; min-width: 116px; }

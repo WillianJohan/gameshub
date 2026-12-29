@@ -1,0 +1,17 @@
+@font-face { font-family: Nunito; font-weight: 200 1000; src: url(../fontes/nunito.woff2) format('woff2'); font-display: swap; }
+
+.fundo[data-tema=hexaland] { background: #10152f; }
+.fundo[data-tema=hexaland]::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #10152fc0, #10152f50 45%, #0000 70%), linear-gradient(#10152f90, #0000 30%); }
+.fundo[data-tema=hexaland] .vivo { animation: levanta 6s ease-in-out infinite; }
+@keyframes levanta { 0%, 70%, 100% { transform: none; } 85% { transform: translateY(-20px); } }
+
+.quadro[data-tema=hexaland] { box-shadow: 0 0 0 5px #141830, 0 0 0 9px #3d4a8c, 0 9px 0 9px #141830, 0 24px 30px #0006; border-radius: 12px; }
+.quadro[data-tema=hexaland].escolhido { box-shadow: 0 0 0 5px #141830, 0 0 0 10px #ffc928, 0 10px 0 10px #a96f05, 0 26px 34px #0008; }
+.quadro[data-tema=hexaland]::after { content: ''; right: -24px; top: -24px; width: 54px; height: 60px; background: linear-gradient(#ffe27a, #ffb800); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); opacity: 0; scale: 0; transition: .3s .25s cubic-bezier(.2, 1.8, .4, 1); }
+.quadro[data-tema=hexaland].escolhido::after { opacity: 1; scale: 1; }
+
+#painel[data-tema=hexaland] { --titulo: Nunito; --destaque: #ffc928; }
+#painel[data-tema=hexaland] #ficha h2 { color: #ffc928; font-weight: 1000; letter-spacing: -.02em; text-shadow: 0 4px 0 #141830, 3px 0 0 #141830, -3px 0 0 #141830, 0 -3px 0 #141830; }
+#painel[data-tema=hexaland] #jogar { font-weight: 900; border-radius: 14px; box-shadow: 0 0 0 3px #141830, inset 0 -6px 0 #d98e04; padding-bottom: 5px; }
+/* o boneco em cima de uma casa do tabuleiro */
+#painel[data-tema=hexaland] #avatar::before { left: -2%; right: -2%; bottom: -7%; height: 24%; border-radius: 0; background: linear-gradient(#6fe058 58%, #9a5f2c 58%); clip-path: polygon(24% 0, 76% 0, 100% 36%, 100% 58%, 76% 100%, 24% 100%, 0 58%, 0 36%); }

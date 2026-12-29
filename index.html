@@ -17,15 +17,12 @@
   <link rel="stylesheet" href="estilo/base.css">
   <link rel="stylesheet" href="estilo/painel.css">
   <link rel="stylesheet" href="estilo/jogo.css">
+  <link rel="stylesheet" href="temas/temas.css">
   <script type="module" src="tela/principal.js"></script>
 </head>
 <body>
   <main id="painel">
-    <svg class="ondas" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <path d="M-50 640C300 380 700 760 1650 260V-50H-50Z"/>
-      <path d="M-50 480C400 300 800 620 1650 120V-50H-50Z"/>
-      <path d="M-50 300C500 200 900 420 1650 0V-50H-50Z"/>
-    </svg>
+    <div id="fundos" aria-hidden="true"></div>
     <header>
       <h1>Games Hub</h1>
       <button id="som" type="button" class="redondo"></button>
@@ -41,6 +38,7 @@
       <button id="jogar" type="button">Jogar</button>
     </section>
     <button id="avatar" type="button" aria-label="Mudar o avatar"></button>
+    <canvas id="efeito" aria-hidden="true" hidden></canvas>
   </main>
   <div id="console" hidden>
     <div id="quadro"></div>

@@ -1,13 +1,15 @@
 // A fila de quadros: o escolhido na frente e os outros recuando para o fundo. O CSS posiciona pelo `--d`, a distância até ele.
 import { JOGOS } from '../dados/jogos.js';
+import { temaDe } from '../temas/indice.js';
 import { tocar } from './som.js';
 
 export function criarVitrine({ area, fila, aoEscolher, aoAbrir }) {
-  let atual = 0;
+  let atual = -1;
   const quadros = JOGOS.map((jogo, i) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'quadro';
+    b.dataset.tema = temaDe(jogo).id;
     b.style.setProperty('--capa', `url("${new URL(`../capas/${jogo.id}.jpg`, import.meta.url)}")`);
     b.innerHTML = '<span></span>';
     b.firstChild.textContent = jogo.nome;
@@ -18,7 +20,9 @@ export function criarVitrine({ area, fila, aoEscolher, aoAbrir }) {
 
   function ir(i, { mudo = false } = {}) {
     const novo = Math.max(0, Math.min(JOGOS.length - 1, i));
-    if (!mudo) tocar(novo === atual ? 'fim' : 'passa');
+    if (novo === atual) return mudo || tocar('fim');
+    if (!mudo) tocar(temaDe(JOGOS[novo]).som ?? 'passa');
+    const troca = { sentido: Math.sign(novo - atual), direto: mudo };
     atual = novo;
     quadros.forEach((q, k) => {
       const d = k - atual;
@@ -29,7 +33,7 @@ export function criarVitrine({ area, fila, aoEscolher, aoAbrir }) {
       q.tabIndex = d === 0 ? 0 : -1;
       q.setAttribute('aria-current', d === 0);
     });
-    aoEscolher(JOGOS[atual]);
+    aoEscolher(JOGOS[atual], troca);
   }
 
   // arrastar com o dedo ou o mouse: cada passo de arrasto anda um quadro

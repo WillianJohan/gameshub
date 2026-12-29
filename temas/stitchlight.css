@@ -1,0 +1,21 @@
+@font-face { font-family: Londrina; src: url(../fontes/londrina.woff2) format('woff2'); font-display: swap; }
+
+/* o pano: fios cruzados por cima de tudo */
+.fundo[data-tema=stitchlight] { background: #2a1a38; }
+.fundo[data-tema=stitchlight]::after {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(#fff1 0 1px, #0000 1px 4px), repeating-linear-gradient(90deg, #0002 0 1px, #0000 1px 4px), radial-gradient(ellipse at 50% 45%, #0000 45%, #0a0512b0);
+}
+.fundo[data-tema=stitchlight] .ponto { fill: none; stroke: #f0dcae; stroke-width: 5; stroke-dasharray: 20 15; stroke-linecap: round; opacity: .75; }
+.fundo[data-tema=stitchlight] .cicatriz { fill: none; stroke: #e0345a; stroke-width: 7; stroke-dasharray: 26 20; stroke-linecap: round; }
+
+.quadro[data-tema=stitchlight] { box-shadow: 0 0 0 9px #7a2b3c, 0 0 0 12px #150f1d, 0 16px 30px #0007; border-radius: 9px; }
+.quadro[data-tema=stitchlight]::before { content: ''; inset: -6px; border: 3px dashed #f6e2b4; border-radius: 12px; }
+.quadro[data-tema=stitchlight].escolhido { box-shadow: 0 0 0 9px #b5393c, 0 0 0 13px #150f1d, 0 18px 34px #0009; }
+
+#painel[data-tema=stitchlight] { --titulo: Londrina; --destaque: #f0dcae; }
+#painel[data-tema=stitchlight] #ficha h2 { color: #fbeed0; font-weight: 400; font-size: clamp(42px, 8dvh, 72px); text-shadow: 0 4px 0 #150f1d, 3px 0 0 #150f1d, -3px 0 0 #150f1d, 0 -3px 0 #150f1d; }
+#painel[data-tema=stitchlight] #jogar { position: relative; font-weight: 400; font-size: 26px; color: #fbeed0; background: #b5393c; border-radius: 12px; box-shadow: 0 0 0 3px #150f1d, 0 5px 0 3px #150f1d; }
+#painel[data-tema=stitchlight] #jogar::before { content: ''; position: absolute; inset: 4px; border: 2.5px dashed #f6e2b4; border-radius: 8px; }
+/* o tapete costurado embaixo do boneco */
+#painel[data-tema=stitchlight] #avatar::before { left: 4%; right: 4%; bottom: -3%; height: 15%; background: #7d9a6a; border: 3px dashed #f6e2b4; box-shadow: 0 0 0 5px #5a7350, 0 0 0 8px #150f1d; }

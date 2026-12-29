@@ -7,6 +7,7 @@ import { ouvir } from './entrada.js';
 import { guardar, ler } from './guardado.js';
 import { desligar, focar, jogando, ligar } from './jogo.js';
 import { somLigado, tocar, trocarSom } from './som.js';
+import { criarTransicao } from './transicao.js';
 import { criarVitrine } from './vitrine.js';
 
 const $ = (id) => document.getElementById(id);
@@ -21,15 +22,16 @@ function mostrarPerfil() {
 }
 const editar = criarEditor(perfil, mostrarPerfil);
 
+const trocarTema = criarTransicao({ painel, fundos: $('fundos'), efeito: $('efeito') });
 const vitrine = criarVitrine({
   area: $('vitrine'),
   fila: $('fila'),
   aoAbrir: abrir,
-  aoEscolher(jogo) {
+  aoEscolher(jogo, troca) {
     $('ficha-nome').textContent = jogo.nome;
     $('ficha-frase').textContent = jogo.frase;
     $('ficha-gente').textContent = jogo.gente;
-    document.documentElement.style.setProperty('--cor', jogo.cor);
+    trocarTema(jogo, troca);
     guardar('ultimo', jogo.id);
   },
 });

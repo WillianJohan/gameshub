@@ -1,0 +1,25 @@
+@font-face { font-family: Pirata; src: url(../fontes/pirata.woff2) format('woff2'); font-display: swap; }
+
+.fundo[data-tema=mare-brava] { background: linear-gradient(#0d4d78, #1c84ad 45%, #e2a765 66%); }
+.onda-a, .onda-b, .onda-c { animation: vai 9s linear infinite; }
+.onda-b { animation-duration: 7s; animation-direction: reverse; }
+.onda-c { animation-duration: 5.5s; }
+.nuvens { animation: nuvem 40s ease-in-out infinite alternate; }
+@keyframes vai { to { transform: translateX(25%); } }
+@keyframes nuvem { to { transform: translateX(9%); } }
+
+/* moldura de tábua */
+.quadro[data-tema=mare-brava] { box-shadow: 0 0 0 2px #3a2213, 0 0 0 10px #9a5c2e, 0 0 0 13px #3a2213, 0 18px 30px #0007; border-radius: 6px; }
+.quadro[data-tema=mare-brava]::before { content: ''; inset: -9px; border-radius: 8px; background: radial-gradient(circle at 5px 5px, #ffd98a 3px, #0000 4px) 0 0 / calc(100% - 10px) calc(100% - 10px); }
+.quadro[data-tema=mare-brava].escolhido { box-shadow: 0 0 0 2px #3a2213, 0 0 0 11px #c47a3a, 0 0 0 14px #3a2213, 0 0 0 18px #ffd23f, 0 20px 34px #0009; }
+#painel[data-tema=mare-brava] #fila { animation: balouca 5s ease-in-out infinite; }
+@keyframes balouca { 0%, 100% { transform: rotate(-.7deg); } 50% { transform: translateY(5px) rotate(.7deg); } }
+
+#painel[data-tema=mare-brava] { --titulo: Pirata; --destaque: #ffab2e; }
+#painel[data-tema=mare-brava] #ficha h2 { color: #fff0cc; font-weight: 400; font-size: clamp(46px, 9dvh, 80px); text-shadow: 0 4px 0 #3a2213, 2px 0 0 #3a2213, -2px 0 0 #3a2213; }
+#painel[data-tema=mare-brava] #ficha p { text-shadow: 0 1px 5px #06304d; }
+#painel[data-tema=mare-brava] #jogar { font-weight: 400; font-size: 29px; color: #3a2213; border-radius: 10px; box-shadow: 0 0 0 3px #3a2213, 0 6px 0 3px #3a2213, inset 0 -5px 0 #dd8413; }
+/* a jangada, que leva o boneco no balanço */
+#painel[data-tema=mare-brava] #avatar { animation: navega 4s ease-in-out infinite; transform-origin: 50% 110%; }
+@keyframes navega { 0%, 100% { transform: rotate(-3deg); } 50% { transform: translateY(-9px) rotate(3deg); } }
+#painel[data-tema=mare-brava] #avatar::before { left: -4%; right: -4%; bottom: -5%; height: 12%; border-radius: 12px; background: repeating-linear-gradient(90deg, #a9683a 0 18%, #3a2213 18% 19.5%); box-shadow: 0 0 0 4px #3a2213, 0 9px 0 4px #6b3a1b; }

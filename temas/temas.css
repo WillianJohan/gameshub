@@ -1,0 +1,13 @@
+/* Um arquivo por tema. Em cada um: .fundo[data-tema] é o cenário, #painel[data-tema] é a ficha e o boneco, e .quadro[data-tema]
+   é a moldura da capa, que acompanha o jogo mesmo quando outro está na frente. */
+@import url(padrao.css);
+@import url(stitchlight.css);
+@import url(hexaland.css);
+@import url(mare-brava.css);
+@import url(sucata-brava.css);
+@import url(bingaco.css);
+
+/* o nome entra junto com o efeito */
+#ficha h2 { animation: entra .5s .12s cubic-bezier(.2, 1.4, .4, 1) backwards; transform-origin: 0 60%; }
+@keyframes entra { from { opacity: 0; transform: translateY(14px) scale(.94); } }
+.quadro::before, .quadro::after { content: none; position: absolute; pointer-events: none; }

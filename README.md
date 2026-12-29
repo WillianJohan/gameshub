@@ -14,8 +14,10 @@ https://willianjohan.github.io/gameshub/
 
 ## Pôr um jogo novo
 
-1. Uma linha em `dados/jogos.js`.
+1. Uma linha em `dados/jogos.js`. Sem tema próprio, o painel fica tingido pela `cor` dela.
 2. Uma capa 4:3 em `capas/<id>.jpg`. O `scripts/capas.mjs` refaz as atuais a partir dos jogos no ar.
+3. Se quiser um tema: `temas/<id>.js` e `temas/<id>.css`, somados a `temas/indice.js` e `temas/temas.css`. O `indice.js` explica o que um
+   tema tem.
 
 O jogo precisa estar publicado em `willianjohan.github.io/<id>/`.
 
@@ -34,5 +36,6 @@ O GitHub Pages serve a `main`: todo push nela publica.
 
 - `dados/jogos.js`: a lista de jogos.
 - `tela/`: `principal.js` liga as peças; `vitrine.js` é a fila de quadros; `jogo.js`, o jogo aberto; `entrada.js`, teclado e controle.
+- `temas/`: o cenário, a moldura e a troca de cada jogo. `tela/transicao.js` é quem roda a troca.
 - `tela/avatar/`: `pecas.js` tem as peças do boneco, `desenho.js` monta e `sorteio.js` sorteia e guarda.
-- `fontes/`: Blinker, sob a SIL Open Font License 1.1.
+- `fontes/`: Blinker, Londrina Solid, Nunito, Pirata One, Saira Stencil One e Lilita One, sob a SIL Open Font License 1.1.

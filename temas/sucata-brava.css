@@ -1,0 +1,20 @@
+@font-face { font-family: Estencil; src: url(../fontes/saira-stencil.woff2) format('woff2'); font-display: swap; }
+
+.fundo[data-tema=sucata-brava] { background: #2a2126; }
+.fundo[data-tema=sucata-brava]::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #120c1090, #0000 60%); }
+.faiscas { animation: faisca 2.4s ease-in infinite; }
+@keyframes faisca { 0% { transform: none; opacity: 0; } 8% { opacity: 1; } 70%, 100% { transform: translate(-4%, 46%); opacity: 0; } }
+
+/* chapa parafusada nos quatro cantos */
+.quadro[data-tema=sucata-brava] { box-shadow: 0 0 0 9px #6e6068, 0 0 0 12px #141016, 0 16px 28px #0008; border-radius: 3px; }
+.quadro[data-tema=sucata-brava]::before { content: ''; inset: -8px; --p: radial-gradient(circle, #e8d8cc 0 2px, #3a3037 2.5px 5px, #0000 5.5px); background: var(--p) 0 0, var(--p) 100% 0, var(--p) 0 100%, var(--p) 100% 100%; background-size: 16px 16px; background-repeat: no-repeat; }
+.quadro[data-tema=sucata-brava].escolhido { box-shadow: 0 0 0 9px #ffc41f, 0 0 0 13px #141016, 9px 12px 0 10px #141016; }
+
+#painel[data-tema=sucata-brava] { --titulo: Estencil; --destaque: #ffc41f; }
+#painel[data-tema=sucata-brava] #ficha h2 { color: #ffc41f; font-weight: 400; text-transform: uppercase; white-space: nowrap; font-size: min(clamp(32px, 6.5dvh, 56px), 11vw); transform: rotate(-3deg) skewX(-6deg); margin-bottom: 14px; text-shadow: 2px 2px 0 #141016, 4px 4px 0 #141016, 6px 6px 0 #141016; }
+#painel[data-tema=sucata-brava] #jogar { font-weight: 400; text-transform: uppercase; border-radius: 4px; box-shadow: 0 0 0 3px #141016, 6px 6px 0 3px #141016; }
+#painel[data-tema=sucata-brava] #jogar:active { transform: translate(4px, 4px); }
+/* o boneco numa plataforma ligada, que treme */
+#painel[data-tema=sucata-brava] #avatar { animation: motor .16s linear infinite; }
+@keyframes motor { 50% { transform: translateY(1.5px); } }
+#painel[data-tema=sucata-brava] #avatar::before { left: 0; right: 0; bottom: -5%; height: 12%; border-radius: 4px; background: repeating-linear-gradient(115deg, #ffc41f 0 16px, #141016 16px 32px); box-shadow: 0 0 0 4px #141016, 0 0 34px 6px #ff8a2a90; }

@@ -1,0 +1,6 @@
+.fundo[data-tema=padrao] {
+  background:
+    linear-gradient(#0000 72%, #0007),
+    radial-gradient(ellipse 90% 60% at 60% 78%, color-mix(in oklab, var(--cor), white 34%), #0000 75%),
+    linear-gradient(color-mix(in oklab, var(--cor), black 52%), var(--cor) 75%, color-mix(in oklab, var(--cor), black 35%));
+}

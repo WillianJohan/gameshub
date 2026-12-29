@@ -1,0 +1,23 @@
+@font-face { font-family: Lilita; src: url(../fontes/lilita.woff2) format('woff2'); font-display: swap; }
+
+.fundo[data-tema=bingaco] { background: #6d1026; font-family: Lilita; }
+.fundo[data-tema=bingaco] .raios { inset: auto; left: 50%; top: 50%; width: 220vmax; height: 220vmax; margin: -110vmax; background: repeating-conic-gradient(#8d1734 0 10deg, #5a0b20 10deg 20deg); animation: roda 90s linear infinite; }
+@keyframes roda { to { transform: rotate(1turn); } }
+.fundo[data-tema=bingaco]::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #3a0515a0, #0000 60%), radial-gradient(ellipse at 50% 45%, #0000 40%, #2a0310c0); }
+.bola { animation: boia 5s ease-in-out infinite; }
+@keyframes boia { 50% { transform: translateY(-26px); } }
+
+/* letreiro: lâmpadas em volta da capa, acendendo em revezamento */
+.quadro[data-tema=bingaco] { box-shadow: 0 0 0 13px #7c0f2c, 0 0 0 17px #ffb91f, 0 18px 30px #0007; border-radius: 8px; }
+.quadro[data-tema=bingaco]::before, .quadro[data-tema=bingaco]::after { content: ''; inset: -11px; border: 8px dotted #ffe9a8; border-radius: 14px; }
+.quadro[data-tema=bingaco]::after { border-color: #ff9d2e; clip-path: polygon(0 0, 50% 0, 50% 100%, 100% 100%, 100% 50%, 0 50%); }
+.quadro[data-tema=bingaco].escolhido { box-shadow: 0 0 0 13px #7c0f2c, 0 0 0 18px #ffd23f, 0 0 46px 14px #ffb91f80; }
+.quadro[data-tema=bingaco].escolhido::before { animation: acende .8s steps(1) infinite; }
+.quadro[data-tema=bingaco].escolhido::after { animation: acende .8s -.4s steps(1) infinite; }
+@keyframes acende { 0% { filter: brightness(1.2); } 50% { filter: brightness(.5); } }
+
+#painel[data-tema=bingaco] { --titulo: Lilita; --destaque: #ffd23f; }
+#painel[data-tema=bingaco] #ficha h2 { color: #ffd23f; font-weight: 400; text-transform: uppercase; text-shadow: 0 3px 0 #a3530a, 0 6px 0 #3a0515; margin-bottom: 14px; }
+#painel[data-tema=bingaco] #jogar { font-weight: 400; color: #fff; border-radius: 14px; background: linear-gradient(#4fd488, #1f9d58 55%, #187f47); box-shadow: 0 0 0 3px #d8ffe6, 0 6px 0 3px #0c5b30; text-shadow: 0 2px 0 #0c5b30; }
+/* o palco */
+#painel[data-tema=bingaco] #avatar::before { left: -2%; right: -2%; bottom: -5%; height: 15%; background: radial-gradient(#ffe9a8, #ffb91f 60%, #c97a10); box-shadow: 0 9px 0 #7c0f2c, 0 0 50px 10px #ffd23f70; }

@@ -23,7 +23,11 @@ export default async (p) => {
     await p.goto(`${SITE}/${id}/`);
     await p.waitForTimeout(6000);
     await prepara?.(p);
-    if (soCena) await p.addStyleTag({ content: 'body *:not(canvas):not(:has(canvas)){visibility:hidden!important}' });
+    if (soCena) {
+      // o jogo é o maior canvas; os outros são retratos dentro dos menus
+      await p.evaluate(() => [...document.querySelectorAll('canvas')].sort((a, b) => b.clientWidth - a.clientWidth)[0].setAttribute('data-cena', ''));
+      await p.addStyleTag({ content: 'body *:not([data-cena]){visibility:hidden!important} [data-cena]{visibility:visible!important}' });
+    }
     await p.waitForTimeout(2500);
     await p.screenshot({ path: join(PASTA, `${id}.jpg`), type: 'jpeg', quality: 82, clip: corte, timeout: 60000 });
   }
