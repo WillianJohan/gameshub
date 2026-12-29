@@ -1,0 +1,43 @@
+@font-face { font-family: Blinker; font-weight: 300; src: url(../fontes/blinker-300.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Blinker; font-weight: 600; src: url(../fontes/blinker-600.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Blinker; font-weight: 800; src: url(../fontes/blinker-800.woff2) format('woff2'); font-display: swap; }
+@property --cor { syntax: '<color>'; inherits: true; initial-value: #2f6b3a; }
+
+:root { --lima: #c9f26b; --tinta: #11161a; --papel: #f4f6f1; --cor: #2f6b3a; transition: --cor .6s ease; }
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: #0b0d12; overscroll-behavior: none; }
+body { font: 300 18px/1.35 Blinker, system-ui, sans-serif; color: #fff; user-select: none; -webkit-user-select: none; }
+button, input { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--lima); outline-offset: 3px; }
+
+/* o boneco respira, pisca e, tocado, acena */
+.olho { transform-box: fill-box; transform-origin: center; animation: pisca 4.6s infinite; }
+.tronco { transform-origin: 0 0; animation: respira 3.4s ease-in-out infinite; }
+.cabeca { transform-origin: 4px 0; animation: balanca 6.8s ease-in-out infinite; }
+.braco-dir { transform-origin: 20px -60px; }
+.cauda { transform-origin: -20px -22px; animation: abana 2.6s ease-in-out infinite; }
+button:hover > svg .braco-dir { animation: acena .5s ease-in-out infinite alternate; }
+@keyframes pisca { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(.08); } }
+@keyframes respira { 50% { transform: scale(1.02, .975); } }
+@keyframes balanca { 25% { transform: rotate(2.5deg); } 75% { transform: rotate(-2deg); } }
+@keyframes abana { 50% { transform: rotate(7deg); } }
+@keyframes acena { from { transform: rotate(-105deg); } to { transform: rotate(-145deg); } }
+
+dialog { margin: auto; width: min(360px, 88vw); max-height: 94dvh; overflow: auto; padding: 22px; border: 0; border-radius: 10px; background: var(--papel); color: var(--tinta); box-shadow: 0 24px 60px #0009; }
+dialog[open] { animation: chega .22s ease-out; }
+dialog::backdrop { background: #06080cb0; }
+@keyframes chega { from { transform: translateY(16px); opacity: 0; } }
+dialog h2 { font-size: 26px; font-weight: 300; margin-bottom: 14px; }
+dialog button { display: block; width: 100%; min-height: 48px; margin-top: 8px; padding: 0 16px; text-align: left; font-weight: 600; background: #dfe4da; border-radius: 6px; }
+dialog button:hover, dialog button:focus { background: var(--lima); outline: none; }
+dialog button:focus-visible { box-shadow: inset 0 0 0 3px var(--tinta); }
+dialog button[disabled] { opacity: .45; background: #dfe4da; cursor: default; }
+dialog p { margin-top: 14px; font-size: 16px; color: #4a544e; }
+#editor-boneco { height: min(220px, 34dvh); margin-bottom: 12px; background: radial-gradient(ellipse 40% 9% at 50% 95%, #0003 60%, #0000 62%); }
+#editor-boneco svg { display: block; height: 100%; margin: auto; }
+#editor label { display: block; font-size: 16px; }
+#editor input { display: block; width: 100%; height: 46px; margin-top: 2px; padding: 0 12px; font-weight: 600; font-size: 19px; background: #fff; border: 2px solid #a9b3a6; border-radius: 6px; user-select: text; -webkit-user-select: text; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Games Hub</title>
+  <meta name="description" content="Escolha um jogo e jogue na hora, no navegador, como num console.">
+  <meta property="og:title" content="Games Hub">
+  <meta property="og:description" content="Escolha um jogo e jogue na hora, no navegador, como num console.">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="hub.webmanifest">
+  <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icones/180.png">
+  <link rel="preload" href="fontes/blinker-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilo/base.css">
+  <link rel="stylesheet" href="estilo/painel.css">
+  <link rel="stylesheet" href="estilo/jogo.css">
+  <script type="module" src="tela/principal.js"></script>
+</head>
+<body>
+  <main id="painel">
+    <svg class="ondas" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M-50 640C300 380 700 760 1650 260V-50H-50Z"/>
+      <path d="M-50 480C400 300 800 620 1650 120V-50H-50Z"/>
+      <path d="M-50 300C500 200 900 420 1650 0V-50H-50Z"/>
+    </svg>
+    <header>
+      <h1>Games Hub</h1>
+      <button id="som" type="button" class="redondo"></button>
+      <button id="perfil" type="button"><span id="perfil-nome"></span><span id="rosto" aria-hidden="true"></span></button>
+    </header>
+    <section id="vitrine" aria-label="Jogos">
+      <div id="fila"></div>
+    </section>
+    <section id="ficha" aria-live="polite">
+      <h2 id="ficha-nome"></h2>
+      <p id="ficha-frase"></p>
+      <p id="ficha-gente"></p>
+      <button id="jogar" type="button">Jogar</button>
+    </section>
+    <button id="avatar" type="button" aria-label="Mudar o avatar"></button>
+  </main>
+  <div id="console" hidden>
+    <div id="quadro"></div>
+    <p id="carregando">Abrindo…</p>
+    <button id="abrir-guia" type="button" aria-label="Abrir o menu do hub"><i></i></button>
+  </div>
+  <dialog id="guia" aria-label="Menu do hub">
+    <h2>Menu</h2>
+    <button type="button" data-faz="continuar">Continuar jogando</button>
+    <button type="button" data-faz="cheia">Tela cheia</button>
+    <button type="button" data-faz="sair">Voltar ao painel</button>
+    <p>O jogo continua rodando aqui atrás.</p>
+  </dialog>
+  <dialog id="editor" aria-label="Seu avatar">
+    <h2>Seu avatar</h2>
+    <div id="editor-boneco"></div>
+    <label>Nome <input id="editor-nome" autocomplete="off" enterkeyhint="done"></label>
+    <button type="button" data-faz="sortear">Sortear outro</button>
+    <button type="button" data-faz="desfazer" disabled>Voltar ao anterior</button>
+    <button type="button" data-faz="pronto">Pronto</button>
+  </dialog>
+</body>
+</html>

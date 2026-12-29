@@ -1,0 +1,11 @@
+/* o jogo ocupa a tela, menos a área do recorte da câmera, que ele não enxerga de dentro do quadro */
+#console { position: fixed; inset: 0; z-index: 10; background: #000; padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); animation: liga .3s ease-out; }
+@keyframes liga { from { opacity: 0; transform: scale(.92); } }
+#quadro, #quadro iframe { display: block; width: 100%; height: 100%; border: 0; }
+#carregando { position: absolute; inset: 0; display: grid; place-items: center; font-size: 24px; pointer-events: none; }
+#console.pronto #carregando { display: none; }
+/* a aba do menu, encostada na beira e no meio da altura, onde os jogos não põem botão */
+#abrir-guia { position: absolute; left: env(safe-area-inset-left); top: 50%; width: 22px; height: 64px; margin-top: -32px; }
+#abrir-guia i { position: absolute; left: 0; top: 8px; width: 14px; height: 48px; border-radius: 0 8px 8px 0; background: #11161acc; box-shadow: 0 0 0 1.5px #ffffff80; transition: width .15s; }
+#abrir-guia i::after { content: ''; position: absolute; left: 4px; top: 16px; width: 5px; height: 16px; border-radius: 3px; background: var(--lima); }
+#abrir-guia:hover i { width: 20px; }
